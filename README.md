@@ -13,11 +13,15 @@ AnM is a Windows-first desktop PDF toolkit. The primary GUI is an HTML/CSS/JS SP
 - Preview the current overlay on the first selected PDF.
 - Write merged output to `output/annotated-merged.pdf` by default, or choose another output folder.
 - Optionally keep intermediate annotated PDFs under `output/annotated/`.
+- If input names match, AnM adds a number to each conflicting intermediate
+  filename. The merged PDF keeps all pages in queue order.
 - Open the output folder automatically after a successful run.
 
 ## Safety defaults
 
-- App-generated PDFs are excluded from future discovery so reruns do not re-merge old output.
+- Folder scans skip `annotated-merged.pdf`, `annotatedMerged.pdf` and names that start
+  with `annotated_`. The `merge-dir` command also skips its selected output path.
+  Keep other custom outputs outside the source folder.
 - Temporary working files are created under `output/.tmp/` and removed automatically when intermediate files are not being kept.
 - If the merged output already exists, the app asks before overwriting it.
 - The GUI output folder defaults to the first included PDF's `output` folder unless you choose another folder.
@@ -63,6 +67,7 @@ Merge explicit PDFs in the order provided:
 
 ```powershell
 anm merge .\a.pdf .\b.pdf --output .\output\merged.pdf
+anm merge .\east\report.pdf .\west\report.pdf --keep-intermediate
 ```
 
 Merge all source PDFs in a folder using the same generated-output filtering and natural
@@ -70,6 +75,14 @@ sort order as the GUI:
 
 ```powershell
 anm merge-dir .\pdfs --output .\output\merged.pdf --overwrite
+```
+
+If you save the output in the source folder, use the same output path on each
+run. Check the input list before you overwrite the previous result:
+
+```powershell
+anm merge-dir .\pdfs --output .\pdfs\bundle.pdf --dry-run --overwrite
+anm merge-dir .\pdfs --output .\pdfs\bundle.pdf --overwrite
 ```
 
 Merge without adding an annotation:
@@ -111,7 +124,9 @@ python -m pytest
 pwsh ./scripts/build_windows.ps1
 ```
 
-This creates a PyInstaller build under `dist/AnM/`.
+This creates a PyInstaller build under `dist/AnM/`. The build checks that the
+bundled HTML, CSS and JavaScript match the source files. To check an existing
+build, run `pwsh ./scripts/check_ui_bundle.ps1` from the repository root.
 
 ## Project layout
 

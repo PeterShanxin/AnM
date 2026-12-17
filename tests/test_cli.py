@@ -116,6 +116,41 @@ def test_merge_dir_filters_generated_outputs_and_supports_json(tmp_path: Path) -
     assert Path(payload["output"]).exists()
 
 
+def test_merge_dir_rerun_skips_custom_output_in_source_folder(tmp_path: Path) -> None:
+    source = tmp_path / "invoice.pdf"
+    make_pdf(source, "Original")
+    output = tmp_path / "bundle.pdf"
+    args = ["merge-dir", str(tmp_path), "--output", str(output), "--json"]
+    assert run_cli(args)[0] == 0
+    before = output.read_bytes()
+
+    code, stdout, _ = run_cli([*args, "--dry-run", "--overwrite"])
+    assert code == 0
+    plan = json.loads(stdout)
+    assert plan["inputs"] == [str(source)]
+    assert plan["would_overwrite"]
+    assert output.read_bytes() == before
+
+    assert run_cli(args)[0] != 0
+    assert output.read_bytes() == before
+    code, stdout, _ = run_cli([*args, "--overwrite"])
+    assert code == 0
+    assert json.loads(stdout)["inputs"] == [str(source)]
+    with fitz.open(output) as merged:
+        assert merged.page_count == 1
+        assert "Original" in merged[0].get_text()
+
+
+def test_merge_dir_refuses_output_as_only_input(tmp_path: Path) -> None:
+    output = tmp_path / "bundle.pdf"
+    make_pdf(output, "Existing")
+    before = output.read_bytes()
+    code, _, stderr = run_cli(["merge-dir", str(tmp_path), "-o", str(output), "--overwrite"])
+    assert code != 0
+    assert "No source PDFs" in stderr
+    assert output.read_bytes() == before
+
+
 def test_preview_writes_png(tmp_path: Path) -> None:
     source = tmp_path / "source.pdf"
     preview = tmp_path / "preview.png"

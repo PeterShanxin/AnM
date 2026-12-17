@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .models import FileItem
 
-LEGACY_GENERATED_NAMES = {"annotatedmerged.pdf"}
+GENERATED_NAMES = {"annotatedmerged.pdf", "annotated-merged.pdf"}
 LEGACY_GENERATED_PREFIX = "annotated_"
 OUTPUT_DIR_NAME = "output"
 
@@ -17,7 +17,7 @@ def natural_sort_key(value: str) -> list[object]:
 
 def is_generated_pdf(path: Path, selected_directory: Path | None = None) -> bool:
     path_lower = path.name.casefold()
-    if path_lower in LEGACY_GENERATED_NAMES or path_lower.startswith(LEGACY_GENERATED_PREFIX):
+    if path_lower in GENERATED_NAMES or path_lower.startswith(LEGACY_GENERATED_PREFIX):
         return True
     if selected_directory is not None:
         try:

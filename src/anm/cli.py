@@ -459,6 +459,9 @@ def handle_merge_dir(
     if not folder.is_dir():
         raise FileNotFoundError(f"Folder not found: {folder}")
     pdf_paths = collect_pdf_files(folder)
+    if args.output is not None:
+        destination = args.output.resolve()
+        pdf_paths = [path for path in pdf_paths if path.resolve() != destination]
     if not pdf_paths:
         raise FileNotFoundError(f"No source PDFs found in: {folder}")
     return run_merge_command("merge-dir", pdf_paths, args, stdout, stderr)

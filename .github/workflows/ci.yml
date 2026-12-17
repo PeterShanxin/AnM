@@ -27,3 +27,6 @@ jobs:
 
       - name: PyInstaller smoke build
         run: python -m PyInstaller --noconfirm --windowed --name AnM --additional-hooks-dir=. annotate_and_merge.py
+
+      - name: Verify packaged UI files
+        run: ./scripts/check_ui_bundle.ps1

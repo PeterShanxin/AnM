@@ -11,5 +11,8 @@ python -m PyInstaller `
   --name AnM `
   --additional-hooks-dir=. `
   annotate_and_merge.py
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+& "$PSScriptRoot/check_ui_bundle.ps1"
 
 Write-Host "Build complete: $root\dist\AnM\AnM.exe"

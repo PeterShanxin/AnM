@@ -12,6 +12,7 @@ def test_collect_pdf_files_ignores_generated_outputs(tmp_path: Path) -> None:
     (tmp_path / "page2.pdf").write_bytes(b"")
     (tmp_path / "page10.pdf").write_bytes(b"")
     (tmp_path / "annotatedMerged.pdf").write_bytes(b"")
+    (tmp_path / "Annotated-Merged.PDF").write_bytes(b"")
     output = tmp_path / "output"
     output.mkdir()
     (output / "page1.pdf").write_bytes(b"")
