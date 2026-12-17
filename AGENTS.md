@@ -14,6 +14,7 @@ Repo-local guidance for `D:\Repos\AnM`.
 - When changing workflow, build, release, test, or developer setup behavior, actively update this file, `README.md`, and the relevant config or workflow files in the same change.
 - When changing CLI behavior, update CLI tests and README examples in the same change.
 - Prefer explicit tests for pipeline behavior before adding more UI complexity.
+- Keep the PyInstaller GUI hook and the UI bundle check in both local and CI builds.
 - Keep Windows packaging first-class, but source installs on non-Windows should fail gracefully rather than crash on startup.
 
 ## Implementation Notes

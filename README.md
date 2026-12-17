@@ -124,7 +124,9 @@ python -m pytest
 pwsh ./scripts/build_windows.ps1
 ```
 
-This creates a PyInstaller build under `dist/AnM/`.
+This creates a PyInstaller build under `dist/AnM/`. The build checks that the
+bundled HTML, CSS and JavaScript match the source files. To check an existing
+build, run `pwsh ./scripts/check_ui_bundle.ps1` from the repository root.
 
 ## Project layout
 
