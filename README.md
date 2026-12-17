@@ -19,7 +19,9 @@ AnM is a Windows-first desktop PDF toolkit. The primary GUI is an HTML/CSS/JS SP
 
 ## Safety defaults
 
-- App-generated PDFs are excluded from future discovery so reruns do not re-merge old output.
+- Folder scans skip `annotated-merged.pdf`, `annotatedMerged.pdf` and names that start
+  with `annotated_`. The `merge-dir` command also skips its selected output path.
+  Keep other custom outputs outside the source folder.
 - Temporary working files are created under `output/.tmp/` and removed automatically when intermediate files are not being kept.
 - If the merged output already exists, the app asks before overwriting it.
 - The GUI output folder defaults to the first included PDF's `output` folder unless you choose another folder.
@@ -73,6 +75,14 @@ sort order as the GUI:
 
 ```powershell
 anm merge-dir .\pdfs --output .\output\merged.pdf --overwrite
+```
+
+If you save the output in the source folder, use the same output path on each
+run. Check the input list before you overwrite the previous result:
+
+```powershell
+anm merge-dir .\pdfs --output .\pdfs\bundle.pdf --dry-run --overwrite
+anm merge-dir .\pdfs --output .\pdfs\bundle.pdf --overwrite
 ```
 
 Merge without adding an annotation:
