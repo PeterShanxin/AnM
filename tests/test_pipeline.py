@@ -97,6 +97,33 @@ def test_process_pdfs_merges_in_selected_order_and_cleans_temp_dir(tmp_path: Pat
     merged.close()
 
 
+@pytest.mark.parametrize("keep", [False, True])
+def test_merge_preserves_same_named_inputs_in_order(tmp_path: Path, keep: bool) -> None:
+    sources = []
+    for index, name in enumerate(["report.pdf", "Report.pdf", "report_2.pdf", "report.pdf"]):
+        source = tmp_path / str(index) / name
+        source.parent.mkdir()
+        make_pdf(source, f"Source {index}")
+        sources.append(source)
+
+    result = process_pdfs(
+        sources,
+        AnnotationOptions(text_template=""),
+        RunOptions(save_intermediate=keep),
+    )
+
+    with fitz.open(result.merged_pdf_path) as merged:
+        assert [page.get_text().strip() for page in merged] == [
+            "Source 0", "Source 1", "Source 2", "Source 3"
+        ]
+    if keep:
+        for index, path in enumerate(result.intermediate_paths):
+            with fitz.open(path) as doc:
+                assert doc[0].get_text().strip() == f"Source {index}"
+    else:
+        assert not (result.output_dir / ".tmp").exists()
+
+
 def test_process_pdfs_keeps_intermediate_files_when_requested(tmp_path: Path) -> None:
     source = tmp_path / "page1.pdf"
     make_pdf(source, "hello")

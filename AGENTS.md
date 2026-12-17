@@ -20,6 +20,7 @@ Repo-local guidance for `D:\Repos\AnM`.
 
 - Shared business logic belongs in `src/anm/pipeline.py`; keep Tk-specific code out of it.
 - CLI and GUI must share `src/anm/pipeline.py` behavior instead of duplicating PDF processing logic.
+- Keep intermediate names unique within a merge, including case-only filename differences.
 - Keep file ordering behavior deterministic and reflected exactly in the GUI list.
 - Use repo ignore rules for generated artifacts instead of relying on developers to clean them manually.
 - Keep the default GUI output folder derived from included PDFs, while honoring explicit user-selected output folders.

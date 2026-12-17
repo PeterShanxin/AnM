@@ -13,6 +13,8 @@ AnM is a Windows-first desktop PDF toolkit. The primary GUI is an HTML/CSS/JS SP
 - Preview the current overlay on the first selected PDF.
 - Write merged output to `output/annotated-merged.pdf` by default, or choose another output folder.
 - Optionally keep intermediate annotated PDFs under `output/annotated/`.
+- If input names match, AnM adds a number to each conflicting intermediate
+  filename. The merged PDF keeps all pages in queue order.
 - Open the output folder automatically after a successful run.
 
 ## Safety defaults
@@ -63,6 +65,7 @@ Merge explicit PDFs in the order provided:
 
 ```powershell
 anm merge .\a.pdf .\b.pdf --output .\output\merged.pdf
+anm merge .\east\report.pdf .\west\report.pdf --keep-intermediate
 ```
 
 Merge all source PDFs in a folder using the same generated-output filtering and natural

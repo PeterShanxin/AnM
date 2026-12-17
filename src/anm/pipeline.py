@@ -142,6 +142,7 @@ def process_pdfs(
         working_dir = temp_dir
 
     annotated_files: list[Path] = []
+    used_names: set[str] = set()
 
     try:
         total_files = len(pdf_paths)
@@ -177,7 +178,14 @@ def process_pdfs(
                         path=str(source_path),
                         message=f"Annotated {source_path.name} page {page_number}/{total_pages}",
                     )
-                annotated_path = working_dir / f"annotated_{source_path.name}"
+                # Different folders can supply the same filename on a Windows volume.
+                name = f"annotated_{source_path.name}"
+                suffix = 2
+                while name.casefold() in used_names:
+                    name = f"annotated_{source_path.stem}_{suffix}{source_path.suffix}"
+                    suffix += 1
+                used_names.add(name.casefold())
+                annotated_path = working_dir / name
                 document.save(annotated_path)
                 annotated_files.append(annotated_path)
 
